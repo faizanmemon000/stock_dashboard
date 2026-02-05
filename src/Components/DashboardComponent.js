@@ -7,6 +7,36 @@ import Chart from './CandleStickChartForDiscontinuousIntraDay';
 
 const PRICE_LIMIT = 50;
 
+const FEATURE_CARDS = [
+    {
+        title: 'Portfolio Dashboard',
+        description: 'Track real-time performance, allocation, and risk across client portfolios with live market data.',
+        bullets: [
+            'Consolidated holdings, performance, and attribution views',
+            'Real-time alerts for drift, risk, and liquidity',
+            'Client-ready reports and exportable snapshots'
+        ]
+    },
+    {
+        title: 'Goal-Based Investing',
+        description: 'Translate client goals into target portfolios with personalized timelines, risk bands, and progress tracking.',
+        bullets: [
+            'Goal mapping for retirement, education, and major purchases',
+            'Dynamic glide paths and contribution modeling',
+            'Progress indicators with milestone-based nudges'
+        ]
+    },
+    {
+        title: 'Robo Advisory Services',
+        description: 'Automate portfolio construction, rebalancing, and tax-aware recommendations using rules and research models.',
+        bullets: [
+            'Risk profiling and automated allocation models',
+            'Auto-rebalancing with configurable thresholds',
+            'Tax-loss harvesting and cash management workflows'
+        ]
+    }
+];
+
 class DashboardComponent extends Component {
     
 
@@ -135,13 +165,36 @@ class DashboardComponent extends Component {
     render() {
         return (
             <div>
-                <h3>Dashboard</h3>
+                <div className="mb-4">
+                    <h3>Stock Suggesting Firm Dashboard</h3>
+                    <p className="text-muted">
+                        Build a client-ready experience with portfolio tracking, goal-based planning, and automated advisory services.
+                    </p>
+                    <div className="row">
+                        {FEATURE_CARDS.map(feature => (
+                            <div className="col-lg-4 col-md-6" key={feature.title}>
+                                <div className="card h-100 mb-3 shadow-sm">
+                                    <div className="card-body">
+                                        <h5 className="card-title">{feature.title}</h5>
+                                        <p className="card-text">{feature.description}</p>
+                                        <ul>
+                                            {feature.bullets.map(bullet => (
+                                                <li key={bullet}>{bullet}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <h4>Live Portfolio Dashboard</h4>
                 <a href="/manage-stock-symbols">Manage Stock Symbols</a>
                 <div>
                     {this.state.symbols.map(symbol => {
                         var hasDataPoints = this.state.dataPoints[symbol].points.length > 0;
                         return (
-                            <div className="m-2">
+                            <div className="m-2" key={symbol}>
                                 <h3>{symbol}</h3>
                                 <div className="border">
                                     {hasDataPoints ? (
